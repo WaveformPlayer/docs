@@ -13,6 +13,19 @@ Generated from [`@arraypress/waveform-sounds`'s CHANGELOG](https://github.com/Wa
 
 The Astro, React, Svelte and Vue components are the `/sounds` sub-path of each framework package and version with it — see [Framework packages](/changelog/frameworks/). Before 2.0 they were separate wrappers — see [Framework wrappers (1.x)](/changelog/frameworks-1x/#arraypresswaveform-sounds-astro).
 
+## [2.2.1] — 2026-12-05
+
+### Security
+
+- **A sound's `download` link must be `http(s)` or relative.** Attribute
+  values were already escaped (quotes included), but the URL itself was not
+  checked, so `download: 'javascript:…'` rendered a download button that ran
+  script when clicked. Any other scheme (`javascript:`, `data:`,
+  `vbscript:`…) is now dropped when sounds are normalised, so the row has no
+  download button and the sound's JSON doesn't carry it; the renderer checks
+  again at the link. Markup for sounds with an `http(s)` or relative
+  download is unchanged (the 2.2.0 golden still passes, not regenerated).
+
 ## [2.2.0] — 2026-11-22
 
 A lighter, quieter list: rows exist only while shown, icons are defined

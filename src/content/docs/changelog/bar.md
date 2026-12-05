@@ -13,6 +13,25 @@ Generated from [`@arraypress/waveform-bar`'s CHANGELOG](https://github.com/Wavef
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-05
+
+### Security
+
+- **Escape quotes in attribute values.** `escapeHtml` escaped `& < >` but
+  not `"` or `'`, and it was used inside attribute values, so a track title
+  (or marker title) like `Loop" onload="alert(1)` could add attributes —
+  event handlers included — to the bar's artwork `<img>`. It now escapes
+  `& < > " '` as a plain string function (the core's implementation), and
+  the artwork image, the scrolling title and the meta tags are built with
+  DOM properties instead of markup.
+- **Artwork URLs are checked.** Track, marker and `defaultArtwork` URLs are
+  used only when they are `http(s)`, relative or `data:image/…`; anything
+  else (`javascript:`, other `data:` types) falls back to `defaultArtwork`,
+  then the music icon. A marker with an unusable artwork leaves the current
+  image in place.
+- **Meta tag class names** built from a track's `meta` keys keep only
+  letters, digits, `_` and `-` (`wb-tag-<key>`); anything else becomes `-`.
+
 ## [2.0.0] — 2026-11-21
 
 Requires `@arraypress/waveform-player` 2.0.
