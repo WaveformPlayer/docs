@@ -105,4 +105,6 @@ The bar discovers `@arraypress/waveform-player` instances mounted with `audioMod
 
 When the element is both, clicks inside the registered inline player belong to the player: its own play button and canvas send `request-play` / `request-pause` / `request-seek`, and the enclosing `[data-wb-play]` click handler stands aside (1.12.0+; previously a play click toggled straight back off and a seek-click paused). `request-play` folds in the trigger's `data-wb-*` metadata (id, title, link, meta…), with the player's own non-empty fields winning, so nothing is lost. `destroy()` sets every synced inline player to paused.
 
+Players mounted after `init()` are found too: a `MutationObserver` on the document picks them up (debounced) and seeds them with the bar's current state, so a page reached by a client-side navigation shows the playing track's progress at once. Since 2.0.2 that observer watches `<html>`, so it keeps working with routers that replace the whole `<body>` element — Astro's `<ClientRouter />`, Turbo, swup. Before 2.0.2 it watched the first `<body>`, and after such a navigation it stopped finding the new page's players.
+
 See [WaveformPlayer options](/player/options/) for the inline player's full attribute surface and the [installation guide](/getting-started/installation/) for the shared setup.

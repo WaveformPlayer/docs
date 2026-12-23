@@ -326,6 +326,8 @@ import { WaveformBar } from '@arraypress/waveform-astro/bar';
 
 The component renders one persistent host `<div>` and an inline script that calls `WaveformBar.init(config)` **exactly once** per session (guarded by `window.__wbAstroInitBound` and `window.__apWaveformBarInited`). This once-only behaviour is deliberate: the core's `init()` destroys and rebuilds the bar on each call, which would restart the playing audio and defeat `transition:persist`. After init, the script relocates the library's `.waveform-bar` element into the persist host so navigations keep it on screen.
 
+With `@arraypress/waveform-bar` 2.0.2 or later, nothing else is needed for inline players on the next page: the bar finds them and mirrors the playing track into them, even though `<ClientRouter />` replaces the `<body>` element. With 2.0.1 or earlier the bar stopped finding them after the first navigation; update rather than working around it.
+
 <Aside type="caution">
 Render `<WaveformBar>` **exactly once**, in your root layout, after your main content. There is only one bar per page; a second instance would call `init()` again and the last one wins.
 </Aside>

@@ -8,7 +8,7 @@ import { Tabs, TabItem, Aside, Card, CardGrid, Steps } from '@astrojs/starlight/
 
 ## Theming
 
-The bar root carries both `.waveform-bar` and `#waveform-bar`; light mode adds `.wb-light`. When `theme` is `null`, detection runs in order: explicit `html`/`body` class or `data-theme` → body background brightness → `prefers-color-scheme`. It re-detects live via a `MutationObserver` (watching `class`/`data-theme`/`data-color-scheme`/`style` on `html` and `body`) plus `matchMedia`. Set `theme` explicitly to opt out of all auto-detection.
+The bar root carries both `.waveform-bar` and `#waveform-bar`; light mode adds `.wb-light`. When `theme` is `null`, detection runs in order: explicit `html`/`body` class or `data-theme` → body background brightness → `prefers-color-scheme`. It re-detects live via a `MutationObserver` (watching `class`/`data-theme`/`data-color-scheme`/`style` on `html` and `body`) plus `matchMedia`. A `<body>` swapped in by a client-side router is watched too, and the theme read again (2.0.2+; before that, changes on the new body were missed). Set `theme` explicitly to opt out of all auto-detection.
 
 Override these custom properties on `.waveform-bar` **and** `.wb-queue-panel`:
 
