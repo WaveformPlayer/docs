@@ -13,6 +13,19 @@ Generated from [`@arraypress/waveform-bar`'s CHANGELOG](https://github.com/Wavef
 
 ## [Unreleased]
 
+## [2.0.2] — 2026-12-23
+
+### Fixed
+
+- **Client-side routers that swap in a new `<body>`.** Astro's ClientRouter
+  (and Turbo, swup) replace the `<body>` element on navigation, not just its
+  children. The bar watched the old body for late-mounted inline players, so
+  after the first navigation it stopped finding the new page's players and
+  stopped mirroring playback into them; sites had to re-point the bar's
+  private observer themselves. It now watches `<html>`. Theme detection had
+  the same blind spot for a class or `data-theme` change on the new body: a
+  swapped-in body is now watched too, and the theme read again.
+
 ## [2.0.1] — 2026-12-05
 
 ### Security
